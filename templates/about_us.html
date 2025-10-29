@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi"> <head>
+    <meta charset="UTF-8">
+    <title>Về Chúng tôi</title> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Trang chủ</a>
+        <a href="/about_model">Về Mô hình</a>
+        <a href="/about_us">Về Chúng tôi</a>
+    </nav>
+
+    <div class="container">
+        <h1>Về Nhóm Chúng tôi</h1>
+        <p>
+            Chúng tôi là nhóm sinh viên đam mê ứng dụng trí tuệ nhân tạo 
+            vào việc bảo vệ môi trường và phát triển bền vững.
+        </p>
+        <p>
+            Dự án Phân loại Rác thải này nhằm mục đích giúp mọi người nhận diện và phân loại rác đúng cách,
+            thúc đẩy tái chế và giảm thiểu ô nhiễm.
+        </p>
+
+        <h2>Thành viên Nhóm</h2>
+        <ul>
+            {% for member in members %}
+            <li>{{ member.name }} — {{ member.id }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

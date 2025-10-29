@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi"> 
+<head>
+    <meta charset="UTF-8">
+    <title>Về Mô hình</title> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Trang chủ</a>
+        <a href="/about_model">Về Mô hình</a>
+        <a href="/about_us">Về Chúng tôi</a>
+    </nav>
+
+    <div class="container">
+        <h1>Về Mô hình Phân loại Rác thải</h1>
+
+        <p>
+            Mô hình của chúng tôi được huấn luyện trên <strong>Bộ dữ liệu Kaggle (mostafaabla/garbage-classification), với datasets (dữ liệu mẫu) gồm 15,5k ảnh</strong>.
+        </p>
+        <p>
+            Nó sử dụng kiến trúc <b>CNN</b> để tự động xác định 
+            loại rác từ ảnh được tải lên.
+        </p>
+        
+        <p>
+            Các lớp nhận diện: <strong>{{ model_info.classes }}</strong> 
+        </p>
+
+        <h2>Hiệu suất Mô hình</h2>
+        {% if plot_url %}
+            <img src="{{ plot_url }}" alt="Biểu đồ Huấn luyện Mô hình" width="400">
+        {% else %}
+            <p>(Không tìm thấy biểu đồ huấn luyện 'training_plot.png' trong thư mục /static)</p>
+        {% endif %}
+    </div>
+</body>
+</html>

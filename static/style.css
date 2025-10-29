@@ -1,0 +1,110 @@
+/* Đặt nền gradient toàn trang */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, #3bb4e6, #0099cc);
+    color: #333;
+    text-align: center;
+}
+
+/* Thanh menu trên cùng */
+nav {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    backdrop-filter: blur(6px);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Container chính */
+.container {
+    background-color: white;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 700px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Tiêu đề */
+h1, h2 {
+    color: #222;
+}
+
+/* Form upload */
+form {
+    margin-top: 20px;
+}
+
+input[type="file"] {
+    margin: 10px 0;
+}
+
+input[type="submit"] {
+    background-color: #0099cc;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="submit"]:hover {
+    background-color: #0077aa;
+}
+
+/* Kết quả hiển thị */
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #f3f3f3;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+/* Ảnh hiển thị kết quả */
+.result img {
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+}
+
+/* Phần biểu đồ mô hình */
+.plot-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.plot-container img {
+    max-width: 80%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Tooltip hoặc phần giải thích môi trường (nếu thêm sau này) */
+.tooltip-box {
+    background-color: #e6f5ec;
+    color: #1e5631;
+    border-left: 5px solid #33cc66;
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    text-align: left;
+}

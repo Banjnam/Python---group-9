@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi"> 
+<head>
+    <meta charset="UTF-8">
+    <title>Phân loại rác thải</title> 
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">Trang chủ</a>
+        <a href="/about_model">Về Mô hình</a>
+        <a href="/about_us">Về Chúng tôi</a>
+    </nav>
+
+    <div class="container">
+        <h1>Tải ảnh rác thải lên để phân loại</h1>
+
+        <form method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <input type="submit" value="Tải lên"> 
+        </form>
+
+        {% if label %}
+        <div class="result">
+            <h2>Dự đoán: {{ label }}</h2> 
+            <p>Độ tin cậy: {{ confidence }} %</p>
+            <img src="{{ img_data }}" alt="Ảnh đã tải lên" width="200"> 
+
+            <div class="description">
+                {% if label == 'plastic' %}
+                    <p><strong>Nhựa (Plastic):</strong> Hãy rửa sạch và phân loại nhựa trước khi tái chế.</p>
+                {% elif label == 'paper' %}
+                    <p><strong>Giấy (Paper):</strong> Giấy có thể được tái chế nhiều lần.</p>
+                {% elif label == 'metal' %}
+                    <p><strong>Kim loại (Metal):</strong> Tái chế giúp tiết kiệm năng lượng.</p>
+                {% elif label == 'brown-glass' or label == 'green-glass' or label == 'white-glass' %}
+                    <p><strong>Thủy tinh (Glass):</strong> Thủy tinh có thể tái chế vô hạn lần.</p>
+                {% elif label == 'biological' %}
+                    <p><strong>Hữu cơ (Biological):</strong> Dùng làm phân compost.</p>
+                {% elif label == 'cardboard' %}
+                    <p><strong>Bìa cứng (Cardboard):</strong> Giữ khô ráo để tái chế.</p>
+                {% elif label == 'clothes' %}
+                    <p><strong>Quần áo (Clothes):</strong> Có thể quyên góp nếu còn tốt.</p>
+                
+                {% elif label == 'shoes' %}
+                    <p><strong>Giày dép (Shoes):</strong> Có thể quyên góp nếu còn tốt.</p>
+                {% elif label == 'battery' %}
+                    <p><strong>Pin (Battery):</strong> <strong>RÁC THẢI NGUY HẠI.</strong> Cần thu gom tại các điểm đặc biệt.</p>
+                {% elif label == 'trash' %}
+                    <p><strong>Rác thải khác (Trash):</strong> Rác không thể tái chế.</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
